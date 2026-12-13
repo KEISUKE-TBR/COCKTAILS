@@ -1,0 +1,10 @@
+{
+  // Cloudflare Workers に out/ の静的ファイルをそのまま置く設定
+  // name は Cloudflare 側のプロジェクト名と同じにする
+  "name": "cocktails-xmas-2026",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  }
+}
