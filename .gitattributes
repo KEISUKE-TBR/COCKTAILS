@@ -1,0 +1,13 @@
+# 改行コードを統一して、自動的な変更を防ぐ
+* text=auto eol=lf
+
+# バイナリファイルはそのまま
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.svg binary
+
+
+
