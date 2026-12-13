@@ -1,20 +1,29 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import cocktailsData from '@/data/cocktails.json';
 import { Category } from '@/types';
 import { useTheme } from '@/hooks/useTheme';
 import { useBottomSheet } from '@/hooks/useBottomSheet';
+import { useActiveSection } from '@/hooks/useActiveSection';
 import { filterCocktails } from '@/utils/search';
-import { Header } from '@/components/Header';
+import { Hero, Toolbar } from '@/components/Header';
 import { CocktailList } from '@/components/CocktailList';
 import { BottomSheet } from '@/components/BottomSheet';
 import { Footer } from '@/components/Footer';
 
+const categories = cocktailsData.categories as Category[];
+const total = categories.reduce((n, c) => n + c.cocktails.length, 0);
+const categoryIds = categories.map((c) => c.id);
+
+// 貼り付く帯（検索＋カテゴリ）の高さぶん、ジャンプ先を下げる
+const BAR_OFFSET = 110;
+
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState('');
   const { isDark, toggleTheme } = useTheme();
-  
+  const activeId = useActiveSection(categoryIds, BAR_OFFSET + 20);
+
   const {
     selectedCocktail,
     selectedCategory,
@@ -34,43 +43,52 @@ export default function Home() {
     handleTabSwipeEnd,
   } = useBottomSheet();
 
-  const categories = cocktailsData.categories as Category[];
-
   const filteredCategories = useMemo(
     () => filterCocktails(categories, searchQuery),
-    [categories, searchQuery]
+    [searchQuery]
   );
+  const resultCount = filteredCategories.reduce((n, c) => n + c.cocktails.length, 0);
+
+  const jumpTo = useCallback((id: string) => {
+    const el = document.getElementById(`cat-${id}`);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - BAR_OFFSET;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+  }, []);
+
+  const changeQuery = useCallback((q: string) => {
+    setSearchQuery(q);
+  }, []);
 
   return (
-    <main className="min-h-screen" style={{ backgroundColor: 'var(--bg-primary)' }}>
-      <Header
+    <>
+      <Hero total={total} isDark={isDark} onThemeToggle={toggleTheme} />
+
+      <Toolbar
         searchQuery={searchQuery}
-        onSearchChange={setSearchQuery}
+        onSearchChange={changeQuery}
         onSearchClear={() => setSearchQuery('')}
-        isDark={isDark}
-        onThemeToggle={toggleTheme}
+        categories={categories}
+        activeId={activeId}
+        onJump={jumpTo}
+        resultCount={resultCount}
       />
 
-      <div className="max-w-lg mx-auto pt-2 pb-8 safe-bottom">
+      <main className="wrap list">
         {filteredCategories.length === 0 ? (
-          <div className="text-center py-12" style={{ color: 'var(--text-tertiary)' }}>
-            <p>「{searchQuery}」に一致する結果がありません</p>
-          </div>
+          <p className="empty">「{searchQuery.trim()}」に合う品がありません</p>
         ) : (
-          <CocktailList
-            categories={filteredCategories}
-            onCocktailClick={open}
-          />
+          <CocktailList categories={filteredCategories} onCocktailClick={open} />
         )}
+      </main>
 
-        <Footer />
-      </div>
+      <Footer />
 
       {selectedCocktail && selectedCategory && (
         <BottomSheet
           cocktail={selectedCocktail}
           category={selectedCategory}
-          isDark={isDark}
           isFullscreen={isFullscreen}
           isClosing={isClosing}
           dragY={dragY}
@@ -87,7 +105,6 @@ export default function Home() {
           onTabSwipeEnd={handleTabSwipeEnd}
         />
       )}
-    </main>
+    </>
   );
 }
-

@@ -1,16 +1,18 @@
 export interface Cocktail {
   id: string;
   name: string;
-  image?: string; // 画像がない品はプレースホルダー表示
+  image?: string; // 画像がない品はアイコン表示
   glass: string;
   steps: string[];
-  story?: string; // カクテルストーリー（オプショナル）
-  words?: string; // カクテル言葉（オプショナル）
+  sub?: string; // 一覧の2行目。無ければ手順から主な材料を拾う
+  story?: string; // カクテルストーリー（任意）
+  words?: string; // カクテル言葉（任意）
 }
 
 export interface Category {
   id: string;
   name: string;
+  en?: string; // 見出しの後ろに薄く出す英字（装飾）
   note?: string; // 見出しの下に出す補足（任意）
   cocktails: Cocktail[];
 }
@@ -18,6 +20,3 @@ export interface Category {
 export interface CocktailsData {
   categories: Category[];
 }
-
-
-

@@ -1,11 +1,12 @@
 'use client';
 
+import { useEffect, useRef } from 'react';
 import { Cocktail, Category } from '@/types';
+import { splitStep } from '@/utils/recipe';
 
 interface BottomSheetProps {
   cocktail: Cocktail;
   category: Category;
-  isDark: boolean;
   isFullscreen: boolean;
   isClosing: boolean;
   dragY: number;
@@ -22,10 +23,11 @@ interface BottomSheetProps {
   onTabSwipeEnd: (e: React.TouchEvent) => void;
 }
 
+const SHEET_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+
 export function BottomSheet({
   cocktail,
   category,
-  isDark,
   isFullscreen,
   isClosing,
   dragY,
@@ -41,39 +43,73 @@ export function BottomSheet({
   onTabSwipeMove,
   onTabSwipeEnd,
 }: BottomSheetProps) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const hasStory = Boolean(cocktail.story || cocktail.words);
+
+  // 開いたら閉じるボタンへフォーカス。閉じたら元の行へ戻す
+  useEffect(() => {
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus({ preventScroll: true });
+    return () => opener?.focus?.({ preventScroll: true });
+  }, []);
+
+  // Esc で閉じる。Tab はシートの中だけを回る
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onClose();
+        return;
+      }
+      if (e.key !== 'Tab' || !sheetRef.current) return;
+      const items = Array.from(
+        sheetRef.current.querySelectorAll<HTMLElement>('button, [href], [tabindex="0"]')
+      ).filter((el) => !el.closest('[inert]'));
+      if (items.length === 0) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const current = document.activeElement;
+      if (e.shiftKey && (current === first || !sheetRef.current.contains(current))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (current === last || !sheetRef.current.contains(current))) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [onClose]);
+
+  const inactive = (tab: 'recipe' | 'story') =>
+    activeTab === tab ? {} : ({ inert: true } as Record<string, boolean>);
+
   return (
     <div
-      className="fixed inset-0 z-50"
+      className="scrim"
       style={{
-        backgroundColor: 'rgba(0,0,0,0.4)',
         opacity: isClosing ? 0 : 1 - dragY / 500,
         transition: isDragging ? 'none' : 'opacity 0.25s ease',
       }}
       onClick={onClose}
     >
       <div
-        className={`absolute bottom-0 left-0 right-0 ${
-          isFullscreen ? 'top-0' : ''
-        }`}
+        ref={sheetRef}
+        className="sheet"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="sheet-title"
         style={{
-          display: 'flex',
-          flexDirection: 'column',
-          width: '100%',
-          backgroundColor: 'var(--bg-secondary)',
-          borderTopLeftRadius: isFullscreen ? '0' : '14px',
-          borderTopRightRadius: isFullscreen ? '0' : '14px',
-          height: isFullscreen ? '100vh' : '85vh',
-          overflow: 'hidden',
-          transform: isClosing
-            ? 'translateY(100%)'
-            : `translateY(${dragY}px)`,
-          transition: isDragging
-            ? 'none'
-            : 'transform 0.25s cubic-bezier(0.32, 0.72, 0, 1)',
+          top: isFullscreen ? 0 : undefined,
+          height: isFullscreen ? '100dvh' : '85dvh',
+          borderRadius: isFullscreen ? 0 : '14px 14px 0 0',
+          transform: isClosing ? 'translateY(100%)' : `translateY(${dragY}px)`,
+          transition: isDragging ? 'none' : `transform 0.25s ${SHEET_EASE}`,
           animation:
             isDragging || isClosing || dragY !== 0 || isFullscreen
               ? 'none'
-              : 'slideUp 0.35s cubic-bezier(0.32, 0.72, 0, 1)',
+              : `sheet-up 0.35s ${SHEET_EASE}`,
         }}
         onClick={(e) => e.stopPropagation()}
         onTouchStart={onTouchStart}
@@ -81,178 +117,72 @@ export function BottomSheet({
         onTouchEnd={onTouchEnd}
         onTouchCancel={onTouchCancel}
       >
-        {/* ドラッグハンドル */}
-        <div
-          className="drag-handle flex justify-center pt-2 pb-1 cursor-grab active:cursor-grabbing"
-          style={{ 
-            touchAction: 'none',
-            flexShrink: 0,
-            width: '100%',
-          }}
-        >
-          <div
-            className="w-9 h-1 rounded-full"
-            style={{ backgroundColor: 'var(--fill-primary)' }}
-          />
+        <div className="sheet__handle" data-drag="handle">
+          <span />
         </div>
 
-        {/* 画像セクション */}
         <div
-          className={`relative ${cocktail.image ? 'h-56' : ''}`}
-          style={{ 
-            height: cocktail.image ? undefined : 56,
-            backgroundColor: isDark ? '#000' : '#1C1C1E',
-            flexShrink: 0,
-            width: '100%',
-          }}
+          className={`sheet__hero ${cocktail.image ? 'sheet__hero--photo' : ''}`}
+          data-drag="area"
         >
           {cocktail.image && (
-            <img
-              src={`/images/detail/${cocktail.image}`}
-              alt={cocktail.name}
-              className="w-full h-full object-contain"
-            />
+            <img src={`/images/detail/${cocktail.image}`} alt={`${cocktail.name}の写真`} />
           )}
           <button
+            ref={closeRef}
+            type="button"
+            className="sheet__close"
             onClick={(e) => {
               e.stopPropagation();
               onClose();
             }}
-            onTouchStart={(e) => {
-              e.stopPropagation();
-            }}
-            onTouchEnd={(e) => {
-              e.stopPropagation();
-              onClose();
-            }}
+            onTouchStart={(e) => e.stopPropagation()}
             data-no-drag="true"
-            className="absolute top-3 right-3 rounded-full flex items-center justify-center z-10"
-            style={{
-              backgroundColor: 'rgba(120,120,128,0.32)',
-              minWidth: '44px',
-              minHeight: '44px',
-              width: '44px',
-              height: '44px',
-              padding: '8px',
-            }}
             aria-label="閉じる"
           >
-            <svg
-              className="w-5 h-5 text-white"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path
-                fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                clipRule="evenodd"
-              />
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" />
             </svg>
           </button>
-          <div
-            className="absolute bottom-0 left-0 right-0 p-4"
-            style={{ background: 'linear-gradient(transparent, rgba(0,0,0,0.7))' }}
-            data-no-drag="true"
-          >
-            <h2 className="text-2xl font-bold text-white">{cocktail.name}</h2>
-            <p className="text-sm" style={{ color: '#FF9500' }}>
-              {category.name}
-            </p>
+          <div className="sheet__heading">
+            <p className="sheet__cat">{category.name}</p>
+            <h2 className="sheet__title" id="sheet-title">
+              {cocktail.name}
+            </h2>
           </div>
         </div>
 
-        {/* タブ切り替えUI - macOS風デザイン */}
-        <div 
-          style={{
-            flexShrink: 0,
-            width: '100%',
-            paddingLeft: 'max(16px, env(safe-area-inset-left, 16px))',
-            paddingRight: 'max(16px, env(safe-area-inset-right, 16px))',
-            paddingTop: '16px',
-            paddingBottom: '12px',
-            backgroundColor: 'var(--bg-secondary)',
-          }}
-        >
-          <div
-            className="flex"
-            style={{ 
-              backgroundColor: 'var(--bg-primary)',
-              borderRadius: '6px',
-              padding: '3px',
-              boxShadow: isDark 
-                ? 'inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05)'
-                : 'inset 0 1px 2px rgba(0, 0, 0, 0.1), 0 1px 0 rgba(255, 255, 255, 0.5)',
-            }}
-          >
+        {hasStory && (
+          <div className="tabs" role="tablist" aria-label="表示の切り替え">
             <button
+              type="button"
+              role="tab"
+              id="tab-recipe"
+              className="tab"
+              aria-selected={activeTab === 'recipe'}
+              aria-controls="panel-recipe"
               onClick={() => onTabChange('recipe')}
-              className={`flex-1 text-sm font-medium transition-all ${
-                activeTab === 'recipe'
-                  ? 'text-[var(--text-primary)]'
-                  : 'text-[var(--text-tertiary)]'
-              }`}
-              style={{
-                backgroundColor: activeTab === 'recipe' 
-                  ? 'var(--bg-secondary)' 
-                  : 'transparent',
-                minHeight: '44px',
-                padding: '8px 16px',
-                borderRadius: '4px',
-                boxShadow: activeTab === 'recipe'
-                  ? isDark
-                    ? '0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1)'
-                    : '0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.8)'
-                  : 'none',
-                transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-              }}
             >
               レシピ
             </button>
-            {(cocktail.story || cocktail.words) && (
-              <button
-                onClick={() => onTabChange('story')}
-                className={`flex-1 text-sm font-medium transition-all ${
-                  activeTab === 'story'
-                    ? 'text-[var(--text-primary)]'
-                    : 'text-[var(--text-tertiary)]'
-                }`}
-                style={{
-                  backgroundColor: activeTab === 'story' 
-                    ? 'var(--bg-secondary)' 
-                    : 'transparent',
-                  minHeight: '44px',
-                  padding: '8px 16px',
-                  borderRadius: '4px',
-                  boxShadow: activeTab === 'story'
-                    ? isDark
-                      ? '0 1px 2px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.1)'
-                      : '0 1px 2px rgba(0, 0, 0, 0.1), inset 0 1px 1px rgba(255, 255, 255, 0.8)'
-                    : 'none',
-                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                }}
-              >
-                ストーリー
-              </button>
-            )}
+            <button
+              type="button"
+              role="tab"
+              id="tab-story"
+              className="tab"
+              aria-selected={activeTab === 'story'}
+              aria-controls="panel-story"
+              onClick={() => onTabChange('story')}
+            >
+              ストーリー
+            </button>
           </div>
-        </div>
+        )}
 
-        {/* コンテンツエリア */}
-        <div 
-          style={{
-            flex: 1,
-            width: '100%',
-            overflow: 'hidden',
-            backgroundColor: 'var(--bg-secondary)',
-            minHeight: 0,
-            position: 'relative',
-          }}
-        >
+        <div className="panels">
           <div
+            className="panels__track"
             style={{
-              display: 'flex',
-              width: '200%',
-              height: '100%',
               transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
               transform: activeTab === 'recipe' ? 'translateX(0)' : 'translateX(-50%)',
             }}
@@ -269,128 +199,54 @@ export function BottomSheet({
               onTabSwipeEnd(e);
             }}
           >
-            {/* レシピタブ */}
-            <div 
-              style={{ 
-                width: '50%', 
-                flexShrink: 0,
-                height: '100%',
-                overflowY: 'auto',
-                paddingLeft: 'max(16px, env(safe-area-inset-left, 16px))',
-                paddingRight: 'max(16px, env(safe-area-inset-right, 16px))',
-                paddingTop: '16px',
-                paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))',
-              }}
+            <div
+              className="panel"
+              id="panel-recipe"
+              role={hasStory ? 'tabpanel' : undefined}
+              aria-labelledby={hasStory ? 'tab-recipe' : undefined}
+              {...inactive('recipe')}
             >
-              <div className="mb-5">
-                <h3
-                  className="text-[13px] font-semibold uppercase tracking-wide mb-2"
-                  style={{ color: 'var(--text-tertiary)' }}
-                >
-                  グラス
-                </h3>
-                <div
-                  className="rounded-xl p-4"
-                  style={{ backgroundColor: 'var(--bg-primary)' }}
-                >
-                  <p style={{ color: 'var(--text-primary)' }}>
-                    {cocktail.glass}
-                  </p>
-                </div>
+              <div className="block">
+                <h3 className="block__label">グラス</h3>
+                <p className="block__box">{cocktail.glass}</p>
               </div>
 
-              <div className="mb-6">
-                <h3
-                  className="text-[13px] font-semibold uppercase tracking-wide mb-2"
-                  style={{ color: 'var(--text-tertiary)' }}
-                >
-                  作り方
-                </h3>
-                <div
-                  className="rounded-xl overflow-hidden"
-                  style={{ backgroundColor: 'var(--bg-primary)' }}
-                >
-                  {cocktail.steps.map((step, index) => (
-                    <div key={index}>
-                      <div className="flex items-start gap-3 p-4">
-                        <span
-                          className="flex-shrink-0 w-6 h-6 rounded-full text-sm font-medium flex items-center justify-center"
-                          style={{ backgroundColor: 'var(--accent)', color: 'white' }}
-                        >
+              <div className="block">
+                <h3 className="block__label">作り方</h3>
+                <ol className="steps">
+                  {cocktail.steps.map((step, index) => {
+                    const { name, qty } = splitStep(step);
+                    return (
+                      <li key={index}>
+                        <span className="steps__n" aria-hidden="true">
                           {index + 1}
                         </span>
-                        <span className="pt-0.5" style={{ color: 'var(--text-primary)' }}>
-                          {step}
-                        </span>
-                      </div>
-                      {index < cocktail.steps.length - 1 && (
-                        <div
-                          className="h-[0.5px] ml-[52px]"
-                          style={{ backgroundColor: 'var(--separator)' }}
-                        />
-                      )}
-                    </div>
-                  ))}
-                </div>
+                        <span className="steps__name">{name}</span>
+                        {qty && <span className="steps__qty">{qty}</span>}
+                      </li>
+                    );
+                  })}
+                </ol>
               </div>
             </div>
 
-            {/* ストーリータブ */}
-            <div 
-              style={{ 
-                width: '50%', 
-                flexShrink: 0,
-                height: '100%',
-                overflowY: 'auto',
-                paddingLeft: 'max(16px, env(safe-area-inset-left, 16px))',
-                paddingRight: 'max(16px, env(safe-area-inset-right, 16px))',
-                paddingTop: '16px',
-                paddingBottom: 'max(16px, env(safe-area-inset-bottom, 16px))',
-              }}
+            <div
+              className="panel"
+              id="panel-story"
+              role="tabpanel"
+              aria-labelledby="tab-story"
+              {...inactive('story')}
             >
-              {/* カクテル言葉 */}
               {cocktail.words && (
-                <div className="mb-6">
-                  <h3
-                    className="text-[13px] font-semibold uppercase tracking-wide mb-2"
-                    style={{ color: 'var(--text-tertiary)' }}
-                  >
-                    カクテル言葉
-                  </h3>
-                  <div
-                    className="rounded-xl p-4"
-                    style={{ backgroundColor: 'var(--bg-primary)' }}
-                  >
-                    <p
-                      className="text-[17px] leading-relaxed whitespace-pre-line"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {cocktail.words}
-                    </p>
-                  </div>
+                <div className="block">
+                  <h3 className="block__label">カクテル言葉</h3>
+                  <p className="block__box block__text">{cocktail.words}</p>
                 </div>
               )}
-
-              {/* ストーリー */}
               {cocktail.story && (
-                <div className="mb-6">
-                  <h3
-                    className="text-[13px] font-semibold uppercase tracking-wide mb-2"
-                    style={{ color: 'var(--text-tertiary)' }}
-                  >
-                    ストーリー
-                  </h3>
-                  <div
-                    className="rounded-xl p-4"
-                    style={{ backgroundColor: 'var(--bg-primary)' }}
-                  >
-                    <p
-                      className="text-[17px] leading-relaxed whitespace-pre-line"
-                      style={{ color: 'var(--text-primary)' }}
-                    >
-                      {cocktail.story}
-                    </p>
-                  </div>
+                <div className="block">
+                  <h3 className="block__label">ストーリー</h3>
+                  <p className="block__box block__text">{cocktail.story}</p>
                 </div>
               )}
             </div>
@@ -400,4 +256,3 @@ export function BottomSheet({
     </div>
   );
 }
-

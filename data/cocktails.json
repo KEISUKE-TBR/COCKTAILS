@@ -3,6 +3,7 @@
     {
       "id": "xmas",
       "name": "クリスマス限定",
+      "en": "XMAS",
       "cocktails": [
         {
           "id": "negroni",
@@ -47,10 +48,12 @@
     {
       "id": "toast",
       "name": "乾杯",
+      "en": "TOAST",
       "cocktails": [
         {
           "id": "lallier-r021",
           "name": "ラリエ R.021 ブリュット NV",
+          "sub": "シャンパン",
           "glass": "シャンパングラス",
           "steps": [
             "そのまま注ぐ"
@@ -61,11 +64,13 @@
     {
       "id": "beer",
       "name": "ビール",
+      "en": "BEER",
       "cocktails": [
         {
           "id": "heineken",
           "name": "ハイネケン（樽生）",
           "image": "heineken.png",
+          "sub": "樽生",
           "glass": "ビアタンブラー",
           "steps": [
             "液体を上から3cmまで注ぐ",
@@ -75,6 +80,7 @@
         {
           "id": "asahi",
           "name": "アサヒビール",
+          "sub": "ビール",
           "glass": "ビアタンブラー",
           "steps": [
             "そのまま注ぐ"
@@ -84,6 +90,7 @@
           "id": "shandy-gaff",
           "name": "シャンディガフ",
           "image": "shandy-gaff.png",
+          "sub": "ビール・ジンジャーエール",
           "glass": "スクーナー",
           "steps": [
             "半分までジンジャエールを注ぐ",
@@ -98,6 +105,7 @@
           "id": "red-eye",
           "name": "レッドアイ",
           "image": "red-eye.png",
+          "sub": "ビール・トマト",
           "glass": "スクーナー",
           "steps": [
             "半分までトマトJを注ぐ",
@@ -111,6 +119,7 @@
           "id": "cranberry-beer",
           "name": "クランベリービア",
           "image": "cranberry-beer.png",
+          "sub": "ビール・クランベリー",
           "glass": "スクーナー",
           "steps": [
             "クランベリーJ：30ml",
@@ -123,6 +132,7 @@
           "id": "green-beer",
           "name": "グリーンビア",
           "image": "green-beer.png",
+          "sub": "ビール・ブルーキュラソー",
           "glass": "ビアタンブラー",
           "steps": [
             "ブルキュラ10ml",
@@ -135,6 +145,7 @@
     {
       "id": "gin",
       "name": "ジン",
+      "en": "GIN",
       "note": "ビーフィーター / ボンベイ / タンカレー / Le Gin から選択",
       "cocktails": [
         {
@@ -276,6 +287,7 @@
     {
       "id": "vodka",
       "name": "ウォッカ",
+      "en": "VODKA",
       "cocktails": [
         {
           "id": "screwdriver",
@@ -295,6 +307,7 @@
           "id": "moscow-mule",
           "name": "モスコミュール",
           "image": "moscow-mule.png",
+          "sub": "ウォッカ・ライム・ジンジャーエール",
           "glass": "ゾンビ / 氷",
           "steps": [
             "ウォッカ 30ml",
@@ -310,6 +323,7 @@
           "id": "salty-dog",
           "name": "ソルティドッグ",
           "image": "salty-dog.png",
+          "sub": "ウォッカ・グレープフルーツ・塩",
           "glass": "ロック / 氷",
           "steps": [
             "ハーフムーンスノースタイル",
@@ -356,6 +370,7 @@
           "id": "bloody-mary",
           "name": "ブラッディ・メアリー",
           "image": "bloody-mary.png",
+          "sub": "ウォッカ・トマト",
           "glass": "ゾンビ",
           "steps": [
             "スノースタイル/氷",
@@ -385,6 +400,7 @@
     {
       "id": "tequila",
       "name": "テキーラ",
+      "en": "TEQUILA",
       "cocktails": [
         {
           "id": "tequila-sunrise",
@@ -426,11 +442,13 @@
     {
       "id": "rum",
       "name": "ラム",
+      "en": "RUM",
       "cocktails": [
         {
           "id": "mojito",
           "name": "モヒート",
           "image": "mojito.png",
+          "sub": "ラム・ライム・ミント・ソーダ",
           "glass": "タンブラー",
           "steps": [
             "ラム 45ml",
@@ -511,6 +529,7 @@
           "id": "boston-cooler",
           "name": "ボストンクーラー",
           "image": "boston-cooler.png",
+          "sub": "ラム・レモン・ジンジャーエール",
           "glass": "ゾンビ / 氷",
           "steps": [
             "ラム 30ml",
@@ -557,6 +576,7 @@
     {
       "id": "liqueur",
       "name": "リキュール",
+      "en": "LIQUEUR",
       "cocktails": [
         {
           "id": "campari-orange",
@@ -795,6 +815,7 @@
     {
       "id": "whiskey",
       "name": "ウイスキー",
+      "en": "WHISKY",
       "cocktails": [
         {
           "id": "highball",
@@ -814,6 +835,7 @@
           "id": "old-fashioned",
           "name": "オールドファッションド",
           "image": "old-fashioned.png",
+          "sub": "ウイスキー・シロップ・ビターズ",
           "glass": "ロックグラス",
           "steps": [
             "氷",
@@ -889,6 +911,7 @@
     {
       "id": "coffee-cocktail",
       "name": "コーヒーカクテル",
+      "en": "COFFEE",
       "cocktails": [
         {
           "id": "cb-gin-tonic",
@@ -910,6 +933,7 @@
           "id": "cb-mojito",
           "name": "CBモヒート",
           "image": "cb-mojito.png",
+          "sub": "ラム・ライム・コールドブリュー・ミント",
           "glass": "タンブラー / シェーク",
           "steps": [
             "ラム 45ml",
@@ -941,10 +965,12 @@
     {
       "id": "hot",
       "name": "HOT",
+      "en": "HOT",
       "cocktails": [
         {
           "id": "hot-amaretto-tea",
           "name": "ホットアマレットティー",
+          "sub": "アマレット・紅茶",
           "glass": "マグ",
           "steps": [
             "アマレット 30ml",
@@ -954,6 +980,7 @@
         {
           "id": "hot-cacao-milk",
           "name": "ホットカカオミルク",
+          "sub": "カカオ・ミルク",
           "glass": "マグ",
           "steps": [
             "カカオ 30ml",
@@ -963,6 +990,7 @@
         {
           "id": "whiskey-oyuwari",
           "name": "ウイスキーお湯割り",
+          "sub": "ウイスキー・お湯",
           "glass": "マグ",
           "steps": [
             "ウイスキー 1：お湯 2〜3"
@@ -973,6 +1001,7 @@
     {
       "id": "after-dinner",
       "name": "食後に",
+      "en": "DIGESTIF",
       "cocktails": [
         {
           "id": "valdespino-px",
@@ -996,12 +1025,14 @@
     {
       "id": "mocktail",
       "name": "モクテル",
+      "en": "MOCKTAIL",
       "note": "ノンアルコール",
       "cocktails": [
         {
           "id": "shirley-temple",
           "name": "シャーリーテンプル",
           "image": "shirley-temple.png",
+          "sub": "ライム・グレナデン・ジンジャーエール",
           "glass": "スクーナー / 氷なし",
           "steps": [
             "ライムJ 10ml",
@@ -1031,6 +1062,7 @@
           "id": "virgin-mojito",
           "name": "バージン・モヒート",
           "image": "virgin-mojito.png",
+          "sub": "ライム・ミント・ソーダ",
           "glass": "ゾンビ / 氷",
           "steps": [
             "ライム 1/2絞り入れ",
@@ -1048,6 +1080,7 @@
           "id": "virgin-moscow-mule",
           "name": "バージン・モスコミュール",
           "image": "virgin-moscow-mule.png",
+          "sub": "ライム・ジンジャーコーディアル・ジンジャーエール",
           "glass": "ロック / 氷",
           "steps": [
             "ライム 1/4 x 2 絞り入れ",
@@ -1073,6 +1106,7 @@
         {
           "id": "lemonade",
           "name": "レモネード",
+          "sub": "レモネードシロップ・水 or ソーダ",
           "glass": "タンブラー / 氷",
           "steps": [
             "レモネードシロップ 30ml",
@@ -1084,10 +1118,12 @@
     {
       "id": "soft-drink",
       "name": "ソフトドリンク",
+      "en": "SOFT",
       "cocktails": [
         {
           "id": "coca-cola",
           "name": "コカ・コーラ",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1096,6 +1132,7 @@
         {
           "id": "ginger-ale",
           "name": "ジンジャーエール",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1104,6 +1141,7 @@
         {
           "id": "tonic-water",
           "name": "トニックウォーター",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1112,6 +1150,7 @@
         {
           "id": "soda",
           "name": "ソーダ",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1120,6 +1159,7 @@
         {
           "id": "orange-juice",
           "name": "オレンジジュース",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1128,6 +1168,7 @@
         {
           "id": "apple-juice",
           "name": "アップルジュース",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1136,6 +1177,7 @@
         {
           "id": "grapefruit-juice",
           "name": "グレープフルーツジュース",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1144,6 +1186,7 @@
         {
           "id": "cranberry-juice",
           "name": "クランベリージュース",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"
@@ -1152,6 +1195,7 @@
         {
           "id": "tomato-juice",
           "name": "トマトジュース",
+          "sub": "",
           "glass": "タンブラー / 氷",
           "steps": [
             "そのまま注ぐ"

@@ -1,10 +1,10 @@
 {
-  "name": "カクテルレシピ",
-  "short_name": "カクテル",
-  "description": "カクテルレシピWikiアプリ",
+  "name": "Christmas Party 2026 ドリンクレシピ",
+  "short_name": "Xmas 2026",
+  "description": "クリスマスパーティー2026のドリンクレシピ",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0a0a",
-  "theme_color": "#0a0a0a",
+  "background_color": "#0d1f17",
+  "theme_color": "#0d1f17",
   "icons": []
 }

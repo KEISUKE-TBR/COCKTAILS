@@ -1,5 +1,17 @@
 import type { Metadata, Viewport } from 'next';
+import { Cormorant_Garamond } from 'next/font/google';
 import './globals.css';
+
+// 英字の表題と装飾用。メニュー表と同じ書体
+const cormorant = Cormorant_Garamond({
+  subsets: ['latin'],
+  weight: ['500'],
+  variable: '--font-cormorant',
+  display: 'swap',
+});
+
+// 保存済みのテーマを描画前に当てる（切り替えた人だけ）
+const themeScript = "try{var t=localStorage.getItem('theme');if(t==='dark'||t==='light')document.documentElement.classList.add(t)}catch(e){}";
 
 const SITE_URL = 'https://cocktails-xmas-2026.j-keisuke.workers.dev';
 
@@ -40,9 +52,11 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
-  themeColor: '#0a0a0a',
+  viewportFit: 'cover',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f4f1ea' },
+    { media: '(prefers-color-scheme: dark)', color: '#0d1f17' },
+  ],
 };
 
 export default function RootLayout({
@@ -51,7 +65,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ja">
+    <html lang="ja" className={cormorant.variable} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

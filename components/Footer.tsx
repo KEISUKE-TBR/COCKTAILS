@@ -2,9 +2,10 @@
 
 export function Footer() {
   return (
-    <footer className="text-center py-6 px-4">
-      <p className="text-[13px]" suppressHydrationWarning style={{ color: 'var(--text-tertiary)' }}>
-        Christmas Party 2026 | Build:{' '}
+    <footer className="footer">
+      <p className="footer__greet">Merry Christmas</p>
+      <p className="footer__build" suppressHydrationWarning>
+        Christmas Party 2026 ｜ 更新{' '}
         {process.env.NEXT_PUBLIC_BUILD_TIME
           ? new Date(process.env.NEXT_PUBLIC_BUILD_TIME).toLocaleDateString('ja-JP', {
               year: 'numeric',
@@ -13,9 +14,8 @@ export function Footer() {
               hour: '2-digit',
               minute: '2-digit',
             })
-          : 'N/A'}
+          : ''}
       </p>
     </footer>
   );
 }
-

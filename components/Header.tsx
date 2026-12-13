@@ -1,84 +1,133 @@
 'use client';
 
-interface HeaderProps {
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-  onSearchClear: () => void;
+import { useEffect, useRef } from 'react';
+import { Category } from '@/types';
+
+interface HeroProps {
+  total: number;
   isDark: boolean;
   onThemeToggle: () => void;
 }
 
-export function Header({ searchQuery, onSearchChange, onSearchClear, isDark, onThemeToggle }: HeaderProps) {
+// ページ冒頭の表題。スクロールで流れていく
+export function Hero({ total, isDark, onThemeToggle }: HeroProps) {
   return (
-    <header 
-      className="sticky top-0 z-20 nav-blur safe-top"
-      style={{ backgroundColor: isDark ? 'rgba(0,0,0,0.72)' : 'rgba(242,242,247,0.72)' }}
-    >
-      <div className="max-w-lg mx-auto px-4 py-3">
-        <div className="flex items-center justify-between mb-3">
-          <h1 className="text-2xl font-bold" style={{ color: 'var(--text-primary)' }}>
-            カクテルレシピ
+    <header className="hero">
+      <div className="wrap hero__inner">
+        <div>
+          <h1 className="hero__title">
+            CHRISTMAS{' '}
+            <br />
+            PARTY
           </h1>
-          <button
-            onClick={onThemeToggle}
-            className={`toggle-switch ${isDark ? 'active' : ''}`}
-            aria-label="テーマ切り替え"
-          />
+          <p className="hero__meta">2026.12.25　ドリンクレシピ {total}品</p>
         </div>
-        <div className="relative">
-          <svg
-            className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5"
-            style={{ color: 'var(--text-tertiary)' }}
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
-            />
-          </svg>
-          <input
-            type="text"
-            placeholder="検索"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="search-input"
-          />
-          {searchQuery && (
-            <button
-              onClick={onSearchClear}
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full flex items-center justify-center"
-              style={{
-                backgroundColor: 'var(--text-tertiary)',
-                minWidth: '44px',
-                minHeight: '44px',
-                width: '44px',
-                height: '44px',
-                padding: '8px',
-              }}
-              aria-label="検索クリア"
-            >
-              <svg
-                className="w-3 h-3 text-white"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
-                  clipRule="evenodd"
-                />
-              </svg>
-            </button>
+        <button
+          type="button"
+          className="theme-btn"
+          onClick={onThemeToggle}
+          aria-label={isDark ? 'ライトモードに切り替え' : 'ダークモードに切り替え'}
+          aria-pressed={isDark}
+        >
+          {isDark ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z" />
+            </svg>
           )}
-        </div>
+        </button>
       </div>
     </header>
   );
 }
 
+interface ToolbarProps {
+  searchQuery: string;
+  onSearchChange: (query: string) => void;
+  onSearchClear: () => void;
+  categories: Category[];
+  activeId: string | null;
+  onJump: (id: string) => void;
+  resultCount: number;
+}
 
+// 検索とカテゴリジャンプ。画面の上に貼り付く
+export function Toolbar({
+  searchQuery,
+  onSearchChange,
+  onSearchClear,
+  categories,
+  activeId,
+  onJump,
+  resultCount,
+}: ToolbarProps) {
+  const chipsRef = useRef<HTMLDivElement>(null);
+  const searching = searchQuery.trim() !== '';
 
+  // 現在地のチップが見える位置に来るよう、チップの列だけを横に動かす
+  useEffect(() => {
+    const box = chipsRef.current;
+    if (!box || !activeId) return;
+    const chip = box.querySelector<HTMLElement>(`[data-chip="${activeId}"]`);
+    if (!chip) return;
+    const left = chip.offsetLeft - (box.clientWidth - chip.offsetWidth) / 2;
+    box.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+  }, [activeId]);
+
+  return (
+    <div className="bar">
+      <div className="wrap">
+        <div className="search" role="search">
+          <svg className="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="M20 20l-4.6-4.6" />
+          </svg>
+          <input
+            type="search"
+            className="search__input"
+            placeholder="名前・材料でさがす"
+            aria-label="名前や材料でさがす"
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
+            enterKeyHint="search"
+            autoComplete="off"
+          />
+          {searching && (
+            <button type="button" className="search__clear" onClick={onSearchClear} aria-label="検索をクリア">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </button>
+          )}
+        </div>
+        {searching && (
+          <p className="bar__status" role="status">
+            「{searchQuery.trim()}」 {resultCount}品
+          </p>
+        )}
+      </div>
+      {!searching && (
+        <nav className="chips__wrap" aria-label="カテゴリ">
+          <div className="chips" ref={chipsRef}>
+            {categories.map((cat) => (
+              <button
+                key={cat.id}
+                type="button"
+                className="chip"
+                data-chip={cat.id}
+                aria-current={activeId === cat.id ? 'true' : undefined}
+                onClick={() => onJump(cat.id)}
+              >
+                {cat.name}
+              </button>
+            ))}
+          </div>
+        </nav>
+      )}
+    </div>
+  );
+}

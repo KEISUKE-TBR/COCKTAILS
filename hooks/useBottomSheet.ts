@@ -140,8 +140,8 @@ export function useBottomSheet() {
       return;
     }
     
-    const isDragHandle = target.closest('.drag-handle');
-    const isImageArea = target.closest('.relative.h-56');
+    const isDragHandle = target.closest('[data-drag="handle"]');
+    const isImageArea = target.closest('[data-drag="area"]');
     const isContentArea = target.closest('.flex-1.overflow-y-auto');
     
     // コンテンツエリアをタッチした場合は、ドラッグを開始しない
