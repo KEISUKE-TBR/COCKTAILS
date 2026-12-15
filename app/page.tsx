@@ -31,6 +31,7 @@ export default function Home() {
     isDragging,
     isFullscreen,
     isClosing,
+    closeMs,
     activeTab,
     open,
     close,
@@ -91,10 +92,11 @@ export default function Home() {
           category={selectedCategory}
           isFullscreen={isFullscreen}
           isClosing={isClosing}
+          closeMs={closeMs}
           dragY={dragY}
           isDragging={isDragging}
           activeTab={activeTab}
-          onClose={close}
+          onClose={() => close()}
           onTabChange={setActiveTab}
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}

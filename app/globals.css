@@ -735,7 +735,17 @@ li + li > .row {
 .theme-btn,
 .sheet__close {
   transition: color var(--t-color) var(--ease),
-    background-color var(--t-color) var(--ease);
+    background-color var(--t-color) var(--ease),
+    transform 0.1s ease-out;
+}
+
+/* 押した瞬間に返す。行は幅いっぱいなので縮めず、色だけ変える */
+.chip:active,
+.tab:active,
+.theme-btn:active,
+.sheet__close:active,
+.search__clear:active {
+  transform: scale(0.97);
 }
 
 .chip::after {
@@ -752,7 +762,8 @@ li + li > .row {
   .search__clear {
     transition: color var(--t-color) var(--ease),
       background-color var(--t-color) var(--ease),
-      opacity var(--t-color) var(--ease);
+      opacity var(--t-color) var(--ease),
+      transform 0.1s ease-out;
   }
 
   .row:hover {

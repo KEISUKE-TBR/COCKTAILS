@@ -9,6 +9,7 @@ interface BottomSheetProps {
   category: Category;
   isFullscreen: boolean;
   isClosing: boolean;
+  closeMs: number;
   dragY: number;
   isDragging: boolean;
   activeTab: 'recipe' | 'story';
@@ -24,12 +25,15 @@ interface BottomSheetProps {
 }
 
 const SHEET_EASE = 'cubic-bezier(0.32, 0.72, 0, 1)';
+// 閉じるときは指の速さのまま出ていくので、出だしを遅らせない
+const CLOSE_EASE = 'cubic-bezier(0.2, 0.6, 0.4, 1)';
 
 export function BottomSheet({
   cocktail,
   category,
   isFullscreen,
   isClosing,
+  closeMs,
   dragY,
   isDragging,
   activeTab,
@@ -89,8 +93,8 @@ export function BottomSheet({
     <div
       className="scrim"
       style={{
-        opacity: isClosing ? 0 : 1 - dragY / 500,
-        transition: isDragging ? 'none' : 'opacity 0.25s ease',
+        opacity: isClosing ? 0 : 1 - Math.max(dragY, 0) / 500,
+        transition: isDragging ? 'none' : `opacity ${closeMs}ms ease`,
       }}
       onClick={onClose}
     >
@@ -105,7 +109,11 @@ export function BottomSheet({
           height: isFullscreen ? '100dvh' : '85dvh',
           borderRadius: isFullscreen ? 0 : '14px 14px 0 0',
           transform: isClosing ? 'translateY(100%)' : `translateY(${dragY}px)`,
-          transition: isDragging ? 'none' : `transform 0.25s ${SHEET_EASE}`,
+          transition: isDragging
+            ? 'none'
+            : isClosing
+              ? `transform ${closeMs}ms ${CLOSE_EASE}`
+              : `transform 0.3s ${SHEET_EASE}`,
           animation:
             isDragging || isClosing || dragY !== 0 || isFullscreen
               ? 'none'
