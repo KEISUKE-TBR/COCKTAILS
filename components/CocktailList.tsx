@@ -1,7 +1,15 @@
 'use client';
 
-import { Category, Cocktail } from '@/types';
+import { Category, Cocktail, Method } from '@/types';
 import { summarize } from '@/utils/recipe';
+
+// 一覧でひと目で見分けるための略号
+const METHOD: Record<Method, { short: string; full: string }> = {
+  build: { short: 'ビ', full: 'ビルド' },
+  shake: { short: 'シェ', full: 'シェーク' },
+  stir: { short: 'ス', full: 'ステア' },
+  throw: { short: 'スロ', full: 'スローイング' },
+};
 
 interface CocktailListProps {
   categories: Category[];
@@ -59,6 +67,12 @@ export function CocktailList({ categories, onCocktailClick }: CocktailListProps)
                       <span className="row__sub">{summarize(cocktail)}</span>
                     )}
                   </span>
+                  {cocktail.method && (
+                    <span className={`row__method row__method--${cocktail.method}`}>
+                      <span aria-hidden="true">{METHOD[cocktail.method].short}</span>
+                      <span className="sr-only">{METHOD[cocktail.method].full}</span>
+                    </span>
+                  )}
                   <svg className="row__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M9 5l7 7-7 7" />
                   </svg>

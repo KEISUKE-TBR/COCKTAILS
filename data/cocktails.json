@@ -9,6 +9,7 @@
           "id": "negroni",
           "name": "ネグローニ",
           "glass": "ロック / 氷",
+          "method": "throw",
           "steps": [
             "ジン 20ml",
             "カンパリ 20ml",
@@ -22,6 +23,7 @@
           "name": "コスモポリタン",
           "image": "cosmopolitan.png",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ウォッカ 30ml",
             "コアントロー 10ml",
@@ -37,6 +39,7 @@
           "id": "white-christmas",
           "name": "ホワイトクリスマス",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "マリブ 20ml",
             "カカオ 20ml",
@@ -49,6 +52,7 @@
           "name": "ドゥームズデイ",
           "sub": "ジン・ブルーキュラソー・オレンジ・ライム・グレナデン",
           "glass": "タンブラー / 氷",
+          "method": "shake",
           "steps": [
             "グレナデン 10ml を沈める",
             "氷",
@@ -67,6 +71,7 @@
           "name": "ドゥームのマスク",
           "sub": "グレンリベット・ブルーキュラソー・アフロディーテ・ソーダ",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "グレンリベット 30ml",
             "ブルキュラ 5〜10ml",
@@ -83,6 +88,7 @@
           "name": "ラトヴェリア・ソーダ（ノンアル）",
           "sub": "緑茶・アップル・ミント・ソーダ（ノンアルコール）",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ミント 1つまみ",
             "ライムJ 10ml",
@@ -102,6 +108,7 @@
           "name": "ストロベリー・スノー",
           "sub": "ジン・ストロベリーティー・クランベリー・トニック",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ジン 30ml",
             "ストロベリーティー（2倍の濃さ） 60ml",
@@ -163,6 +170,7 @@
           "image": "shandy-gaff.png",
           "sub": "ビール・ジンジャーエール",
           "glass": "スクーナー",
+          "method": "build",
           "steps": [
             "半分までジンジャエールを注ぐ",
             "ビールを注ぐ",
@@ -178,6 +186,7 @@
           "image": "red-eye.png",
           "sub": "ビール・トマト",
           "glass": "スクーナー",
+          "method": "build",
           "steps": [
             "半分までトマトJを注ぐ",
             "ビールを注ぐ",
@@ -192,6 +201,7 @@
           "image": "cranberry-beer.png",
           "sub": "ビール・クランベリー",
           "glass": "スクーナー",
+          "method": "build",
           "steps": [
             "クランベリーJ：30ml",
             "ビールを注ぐ",
@@ -205,6 +215,7 @@
           "image": "green-beer.png",
           "sub": "ビール・ブルーキュラソー",
           "glass": "ビアタンブラー",
+          "method": "build",
           "steps": [
             "ブルキュラ10ml",
             "ビールを注ぐ",
@@ -242,6 +253,7 @@
           "id": "kitti",
           "name": "キティ",
           "glass": "シャンパングラス",
+          "method": "build",
           "steps": [
             "赤ワイン 90ml",
             "ジンジャエール 90ml",
@@ -254,6 +266,7 @@
           "name": "オペレーター",
           "image": "operator.png",
           "glass": "シャンパングラス / 氷",
+          "method": "build",
           "steps": [
             "白ワイン 90ml",
             "ジンジャエール 90ml",
@@ -268,6 +281,7 @@
           "name": "スプリッツァー",
           "image": "spritzer.png",
           "glass": "スクーナー / 氷",
+          "method": "build",
           "steps": [
             "白ワイン 90ml",
             "ソーダ 90ml",
@@ -281,6 +295,7 @@
           "name": "アメリカンレモネード",
           "image": "american-lemonade.png",
           "glass": "ゾンビ",
+          "method": "build",
           "steps": [
             "カリブ 10ml",
             "水 110ml",
@@ -305,6 +320,7 @@
           "name": "ジントニック",
           "image": "gin-tonic.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ジン 40ml",
             "ライムJ 5ml",
@@ -320,6 +336,7 @@
           "name": "ジンバック",
           "image": "gin-buck.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ジン 40ml",
             "レモンJ 5ml",
@@ -335,6 +352,7 @@
           "name": "ジンリッキー",
           "image": "gin-rickey.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ジン 40ml",
             "ライムJ 10ml",
@@ -349,6 +367,7 @@
           "id": "gin-fizz",
           "name": "ジンフィズ",
           "glass": "ゾンビ / 氷",
+          "method": "shake",
           "steps": [
             "ジン 40ml",
             "レモンJ 15ml",
@@ -363,6 +382,7 @@
           "id": "gimlet",
           "name": "ギムレット",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ジン 45ml",
             "ライムJ 15ml",
@@ -374,6 +394,7 @@
           "id": "white-lady",
           "name": "ホワイトレディ",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ジン 30ml",
             "コアントロー 15ml",
@@ -385,6 +406,7 @@
           "id": "orange-blossom",
           "name": "オレンジブロッサム",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ジン 40ml",
             "OJ 20ml",
@@ -395,6 +417,7 @@
           "id": "bronx",
           "name": "ブロンクス",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ジン 30ml",
             "チンザノ エクストラドライ 10ml",
@@ -408,6 +431,7 @@
           "name": "フルーツジントニック",
           "image": "fruit-gin-tonic.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "オレンジ 2枚 果肉潰す",
             "氷",
@@ -423,6 +447,7 @@
           "id": "martini",
           "name": "マティーニ",
           "glass": "カクテルグラス / ステア",
+          "method": "stir",
           "steps": [
             "ジン 50ml",
             "チンザノ エクストラドライ 10ml",
@@ -434,6 +459,7 @@
           "id": "elderflower-gin-tonic",
           "name": "エルダーフラワージントニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ジン 30ml",
             "エルダーフラワー 15ml",
@@ -445,6 +471,7 @@
           "id": "kinocha-tonic",
           "name": "季の茶トニック",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "季の茶 40ml",
             "トニック up",
@@ -456,6 +483,7 @@
           "name": "煎茶ジントニック",
           "image": "sencha-gin-tonic.png",
           "glass": "タンブラー",
+          "method": "build",
           "steps": [
             "煎茶ジン 40ml（季の茶で代用）",
             "トニック up",
@@ -466,6 +494,7 @@
           "id": "monkey47-tonic",
           "name": "モンキー47 トニック",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "モンキー47 40ml",
             "トニック up",
@@ -484,6 +513,7 @@
           "name": "スクリュードライバー",
           "image": "screwdriver.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "OJ 100ml",
@@ -497,6 +527,7 @@
           "id": "vodka-tonic",
           "name": "ウォッカトニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 40ml",
             "ライムJ 5ml",
@@ -509,6 +540,7 @@
           "id": "vodka-rickey",
           "name": "ウォッカリッキー",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 40ml",
             "ライムJ 10ml",
@@ -523,6 +555,7 @@
           "image": "moscow-mule.png",
           "sub": "ウォッカ・ライム・ジンジャーエール",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "ライムJ 5ml",
@@ -540,6 +573,7 @@
           "image": "salty-dog.png",
           "sub": "ウォッカ・グレープフルーツ・塩",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ハーフムーンスノースタイル",
             "氷",
@@ -554,6 +588,7 @@
           "id": "greyhound",
           "name": "グレイハウンド",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "GFJ up",
@@ -564,6 +599,7 @@
           "id": "sea-breeze",
           "name": "シーブリーズ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "クランベリーJ 45ml",
@@ -575,6 +611,7 @@
           "id": "cape-codder",
           "name": "ケープコッダー",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "クランベリーJ up",
@@ -587,6 +624,7 @@
           "image": "bloody-mary.png",
           "sub": "ウォッカ・トマト",
           "glass": "ゾンビ",
+          "method": "throw",
           "steps": [
             "スノースタイル/氷",
             "ウォッカ 30ml",
@@ -607,6 +645,7 @@
           "id": "blue-lagoon",
           "name": "ブルーラグーン",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 30ml",
             "ブルキュラ 10ml",
@@ -619,6 +658,7 @@
           "id": "balalaika",
           "name": "バラライカ",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ウォッカ 30ml",
             "コアントロー 15ml",
@@ -630,6 +670,7 @@
           "id": "kamikaze",
           "name": "カミカゼ",
           "glass": "ロック / 氷",
+          "method": "shake",
           "steps": [
             "ウォッカ 30ml",
             "コアントロー 15ml",
@@ -648,6 +689,7 @@
           "id": "tequila-sunrise",
           "name": "テキーラサンライズ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "テキーラ 30ml",
             "OJ 100ml",
@@ -660,6 +702,7 @@
           "id": "margarita",
           "name": "マルガリータ",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "塩でスノースタイル",
             "テキーラ 30ml",
@@ -672,6 +715,7 @@
           "id": "paloma",
           "name": "パローマ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "テキーラ 45ml",
             "GFJ 60ml",
@@ -693,6 +737,7 @@
           "image": "mojito.png",
           "sub": "ラム・ライム・ミント・ソーダ",
           "glass": "タンブラー",
+          "method": "shake",
           "steps": [
             "ラム 45ml",
             "ライムJ 10ml",
@@ -710,6 +755,7 @@
           "id": "daiquiri",
           "name": "ダイキリ",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ラム 45ml",
             "ライムJ 15ml",
@@ -721,6 +767,7 @@
           "id": "xyz",
           "name": "XYZ",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ラム 30ml",
             "コアントロー 15ml",
@@ -732,6 +779,7 @@
           "id": "rum-coke",
           "name": "ラムコーク",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ディプロマティコ 30ml",
             "コーラ up",
@@ -742,6 +790,7 @@
           "id": "cuba-libre",
           "name": "キューバリブレ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ラム 30ml",
             "ライムJ 10ml",
@@ -755,6 +804,7 @@
           "name": "キューバンスクリュー",
           "image": "cuban-screw.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ラム 30ml",
             "OJ 100ml",
@@ -769,6 +819,7 @@
           "name": "ソルクバーノ",
           "image": "sol-cubano.png",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ラム 30ml",
             "GFJ 60ml",
@@ -785,6 +836,7 @@
           "image": "boston-cooler.png",
           "sub": "ラム・レモン・ジンジャーエール",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ラム 30ml",
             "カリブ 5ml",
@@ -800,6 +852,7 @@
           "name": "ジャマイカクーラー",
           "image": "jamaica-cooler.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ダークラム（ディプロマティコ）20ml",
             "コールドブリューコンセントレート 45ml",
@@ -811,6 +864,7 @@
           "id": "malibu-coke",
           "name": "マリブコーク",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "マリブ 30ml",
             "コーラ up"
@@ -820,6 +874,7 @@
           "id": "malibu-orange",
           "name": "マリブオレンジ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "マリブ 30ml",
             "OJ up"
@@ -837,6 +892,7 @@
           "name": "カンパリオレンジ",
           "image": "campari-orange.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "カンパリ 30ml",
             "OJ up",
@@ -851,6 +907,7 @@
           "name": "カンパリソーダ",
           "image": "campari-soda.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "カンパリ 30ml",
             "ソーダ up",
@@ -865,6 +922,7 @@
           "name": "スプモーニ",
           "image": "spumoni.png",
           "glass": "スクーナー / 氷",
+          "method": "build",
           "steps": [
             "カンパリ 30ml",
             "GFJ 45ml",
@@ -879,6 +937,7 @@
           "id": "americano",
           "name": "アメリカーノ",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "カンパリ 30ml",
             "アンティカフォーミュラ 30ml",
@@ -891,6 +950,7 @@
           "name": "ネグローニ・ズバリアート",
           "sub": "カンパリ・アンティカフォーミュラ・スパークリング",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "カンパリ 20ml",
             "アンティカフォーミュラ 20ml",
@@ -904,6 +964,7 @@
           "id": "dita-orange",
           "name": "ディタオレンジ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ディタ 30ml",
             "OJ up",
@@ -915,6 +976,7 @@
           "name": "ディタモーニ",
           "image": "ditamoni.png",
           "glass": "スクーナー / 氷",
+          "method": "build",
           "steps": [
             "ディタ 30ml",
             "GFJ 45ml",
@@ -930,6 +992,7 @@
           "name": "チャイナブルー",
           "image": "china-blue.png",
           "glass": "スクーナー / 氷",
+          "method": "build",
           "steps": [
             "ディタ 30ml",
             "ブルキュラ 10ml",
@@ -944,6 +1007,7 @@
           "id": "elderflower-tonic",
           "name": "エルダーフラワートニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "エルダーフラワー 30ml",
             "トニック up"
@@ -953,6 +1017,7 @@
           "id": "ef-tea-tonic",
           "name": "EFティートニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "エルダーフラワー 20ml",
             "紅茶 60ml",
@@ -965,6 +1030,7 @@
           "id": "amaretto-orange",
           "name": "アマレットオレンジ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "アマレット 30ml",
             "OJ up",
@@ -976,6 +1042,7 @@
           "name": "アマレットジンジャー",
           "image": "amaretto-ginger.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "アマレット 30ml",
             "ジンジャエール up",
@@ -989,6 +1056,7 @@
           "name": "アマレットミルク",
           "image": "amaretto-milk.png",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "アマレット 30ml",
             "ミルク up",
@@ -1002,6 +1070,7 @@
           "name": "ボッチボール",
           "image": "bocce-ball.png",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "アマレット 30ml",
             "OJ 40ml",
@@ -1016,6 +1085,7 @@
           "id": "cacao-milk",
           "name": "カカオミルク",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "カカオ 30ml",
             "ミルク up",
@@ -1027,6 +1097,7 @@
           "name": "ソコオレンジ",
           "image": "soco-orange.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ソコ 30ml",
             "OJ up",
@@ -1040,6 +1111,7 @@
           "name": "ソコジンジャー",
           "image": "soco-ginger.png",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ソコ 30ml",
             "ジンジャエール up",
@@ -1053,6 +1125,7 @@
           "name": "シシリアンキッス",
           "image": "sicilian-kiss.png",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ソコ 40ml",
             "アマレット 20ml",
@@ -1064,6 +1137,7 @@
           "id": "limoncello-tonic",
           "name": "リモンチェッロトニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "リモンチェッロ 30ml",
             "トニック up"
@@ -1073,6 +1147,7 @@
           "id": "tsumugi-buntan-tonic",
           "name": "ツムギブンタン トニック",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ツムギブンタン 30ml",
             "トニック up"
@@ -1090,6 +1165,7 @@
           "name": "ハイボール",
           "image": "highball.png",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ウィスキー 30ml",
             "ステア（加水）",
@@ -1105,6 +1181,7 @@
           "image": "old-fashioned.png",
           "sub": "ウイスキー・シロップ・ビターズ",
           "glass": "ロックグラス",
+          "method": "build",
           "steps": [
             "氷",
             "カリブ 10ml",
@@ -1124,6 +1201,7 @@
           "name": "マミーテイラー",
           "image": "mamie-taylor.png",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ウィスキー 45ml",
             "レモンJ 5ml",
@@ -1139,6 +1217,7 @@
           "name": "ゴッドファーザー",
           "image": "godfather.png",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ウィスキー 45ml",
             "アマレット 15ml",
@@ -1151,6 +1230,7 @@
           "id": "manhattan",
           "name": "マンハッタン",
           "glass": "カクテルグラス / ステア",
+          "method": "stir",
           "steps": [
             "ミキシンググラスをアンティカでリンス",
             "ウイスキー 45ml",
@@ -1164,6 +1244,7 @@
           "name": "ウイスキーサワー",
           "sub": "ウイスキー・レモン",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ウイスキー 45ml",
             "レモンJ 15ml",
@@ -1178,6 +1259,7 @@
           "name": "ミントジュレップ",
           "sub": "ウイスキー・ミント・ソーダ",
           "glass": "ロック",
+          "method": "build",
           "steps": [
             "ミント 4pinch",
             "ペストルで軽く潰す",
@@ -1218,6 +1300,7 @@
           "name": "CBジントニック",
           "image": "cb-gin-tonic.png",
           "glass": "うすはりタンブラー / 氷",
+          "method": "build",
           "steps": [
             "タンカレー 40ml",
             "ルジン 3dash",
@@ -1236,6 +1319,7 @@
           "image": "cb-mojito.png",
           "sub": "ラム・ライム・コールドブリュー・ミント",
           "glass": "タンブラー / シェーク",
+          "method": "shake",
           "steps": [
             "ラム 45ml",
             "ライムJ 10ml",
@@ -1251,6 +1335,7 @@
           "name": "ブラックルシアン",
           "image": "black-russian.png",
           "glass": "ロック",
+          "method": "shake",
           "steps": [
             "ウォッカ 40ml",
             "カリブ 15ml",
@@ -1266,6 +1351,7 @@
           "name": "ホワイトルシアン",
           "sub": "ウォッカ・コールドブリュー・ミルク",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ウォッカ 40ml",
             "カリブ 15ml",
@@ -1281,6 +1367,7 @@
           "name": "エメラルドシティ",
           "sub": "ウォッカ・ミント・ライム・コールドブリュー",
           "glass": "カクテルグラス / シェーク",
+          "method": "shake",
           "steps": [
             "ミント 20〜25枚",
             "カリブ 22.5ml",
@@ -1298,6 +1385,7 @@
           "name": "アイリッシュコールドコーヒー",
           "sub": "ウイスキー・ペドロヒメネス・コールドブリュー",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ウイスキー 25ml",
             "ペドロヒメネス 20ml",
@@ -1320,6 +1408,7 @@
           "name": "ホットアマレットティー",
           "sub": "アマレット・紅茶",
           "glass": "マグ",
+          "method": "build",
           "steps": [
             "アマレット 30ml",
             "熱い紅茶 120ml"
@@ -1330,6 +1419,7 @@
           "name": "ホットカカオミルク",
           "sub": "カカオ・ミルク",
           "glass": "マグ",
+          "method": "build",
           "steps": [
             "カカオ 30ml",
             "温めた牛乳 120ml"
@@ -1340,6 +1430,7 @@
           "name": "ウイスキーお湯割り",
           "sub": "ウイスキー・お湯",
           "glass": "マグ",
+          "method": "build",
           "steps": [
             "ウイスキー 1：お湯 2〜3"
           ]
@@ -1349,6 +1440,7 @@
           "name": "アイリッシュコーヒー",
           "sub": "ウイスキー・ペドロヒメネス・コーヒー",
           "glass": "マグ",
+          "method": "build",
           "steps": [
             "ウイスキー 25ml",
             "ペドロヒメネス 20ml",
@@ -1398,6 +1490,7 @@
           "image": "shirley-temple.png",
           "sub": "ライム・グレナデン・ジンジャーエール",
           "glass": "スクーナー / 氷なし",
+          "method": "build",
           "steps": [
             "ライムJ 10ml",
             "グレナデン5ml",
@@ -1413,6 +1506,7 @@
           "name": "フロリダ",
           "image": "florida.png",
           "glass": "カクテルグラス / シェーク",
+          "method": "build",
           "steps": [
             "OJ 45ml",
             "レモンJ 10ml",
@@ -1428,6 +1522,7 @@
           "image": "virgin-mojito.png",
           "sub": "ライム・ミント・ソーダ",
           "glass": "ゾンビ / 氷",
+          "method": "build",
           "steps": [
             "ライム 1/2絞り入れ",
             "ミント 4pinch",
@@ -1446,6 +1541,7 @@
           "image": "virgin-moscow-mule.png",
           "sub": "ライム・ジンジャーコーディアル・ジンジャーエール",
           "glass": "ロック / 氷",
+          "method": "build",
           "steps": [
             "ライム 1/4 x 2 絞り入れ",
             "ジンジャーコーディアル 10ml",
@@ -1459,6 +1555,7 @@
           "name": "ほうじ茶ハイボール",
           "image": "hojicha-highball.png",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "ほうじ茶 120ml",
             "レモンJ 5ml",
@@ -1472,6 +1569,7 @@
           "name": "レモネード",
           "sub": "レモネードシロップ・水 or ソーダ",
           "glass": "タンブラー / 氷",
+          "method": "build",
           "steps": [
             "レモネードシロップ 30ml",
             "水 or ソーダ up"

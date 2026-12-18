@@ -1,8 +1,11 @@
+export type Method = 'build' | 'shake' | 'stir' | 'throw';
+
 export interface Cocktail {
   id: string;
   name: string;
   image?: string; // 画像がない品はアイコン表示
   glass: string;
+  method?: Method; // 作り方。そのまま注ぐだけの品には付けない
   steps: string[];
   sub?: string; // 一覧の2行目。無ければ手順から主な材料を拾う
   story?: string; // カクテルストーリー（任意）

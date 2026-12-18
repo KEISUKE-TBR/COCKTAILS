@@ -449,6 +449,37 @@ li + li > .row {
   white-space: nowrap;
 }
 
+.row__method {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  height: 22px;
+  /* 名前の幅を削らないよう、左右の間を詰める */
+  margin: 0 -6px;
+  padding: 0 5px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+.row__method--build {
+  color: var(--muted);
+}
+
+.row__method--stir,
+.row__method--throw {
+  color: var(--accent);
+}
+
+.row__method--shake {
+  color: var(--bg);
+  background-color: var(--accent);
+  box-shadow: none;
+}
+
 .row__chev {
   flex-shrink: 0;
   width: 14px;
